@@ -4,8 +4,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: custom · shape: app screen, list and live detail · signature: the deadline chart, and a strip placing each university among the ten */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, two scrolling regions; the detail pane stays in view and becomes a sheet on small screens */
+/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: custom · shape: app screen, compare cards and a detail modal · signature: the deadline chart, and a strip placing each university among the ten */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, much detail per university; kept in a modal so the list stays scannable */
 :root{
   color-scheme:light;
   --paper:oklch(99.4% .002 255);--band:oklch(95.6% .022 256);--well:oklch(97.2% .008 255);
@@ -63,7 +63,6 @@ h2{font-size:var(--t-lg);line-height:1.2}
 .plot button{display:flex;flex-direction:column;align-items:flex-start;min-height:2.75rem;margin-left:var(--s1);padding:var(--s1) var(--s2);border:0;border-radius:var(--r-md);background:transparent;text-align:left;white-space:nowrap;line-height:1.3;transition:background-color var(--dur)}
 .plot .flip button{position:absolute;right:var(--s2);margin:0;align-items:flex-end}
 .plot button:hover{background:var(--well)}
-.plot .on button{background:var(--wash)}
 .who{font-size:var(--t-sm);font-weight:600;color:var(--ink)}
 .when{font-size:var(--t-xs);color:var(--muted)}
 .plot .off{border-color:var(--line)}.plot .off .who{color:var(--muted);font-weight:400}
@@ -77,8 +76,9 @@ h2{font-size:var(--t-lg);line-height:1.2}
 .notice b{font-weight:600;color:var(--reach-ink)}
 
 /* Workspace */
-.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:start;margin-top:var(--s8)}
-.controls{display:grid;gap:var(--s3);margin-top:var(--s4)}
+.work{margin-top:var(--s8)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);margin-top:var(--s4)}
+.controls .status{grid-column:1/-1}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
 .field{width:100%;height:2.75rem;border:1px solid var(--edge);border-radius:var(--r-md);background:var(--paper);padding-inline:var(--s3)}
 .field:hover{border-color:var(--ink-2)}.field::placeholder{color:var(--muted);opacity:1}.field:focus-visible{outline-offset:-1px}
@@ -89,12 +89,12 @@ h2{font-size:var(--t-lg);line-height:1.2}
 .status{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);font-size:var(--t-sm);color:var(--muted)}
 .link{white-space:nowrap;border:0;background:transparent;border-radius:6px;padding:var(--s1) 0;min-height:2rem;color:var(--accent-deep);font-weight:500;font-size:var(--t-sm)}
 .link:hover{text-decoration:underline;text-underline-offset:.2em}
-.list{margin-top:var(--s2)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;gap:var(--s1) var(--s4);align-items:center;width:100%;border:0;border-radius:var(--r-md);background:transparent;padding:var(--s3) var(--s4);text-align:left;transition:background-color var(--dur)}
-.list li+li{border-top:1px solid var(--line)}
-.row:hover{background:var(--well)}
-.row[aria-current=true]{background:var(--accent-wash)}
-.row .name{display:block;font-weight:600;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin-top:var(--s3)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 10rem;gap:var(--s4) var(--s5);align-content:start;width:100%;height:100%;border:0;border-radius:var(--r-lg);background:var(--well);padding:var(--s5);text-align:left;transition:background-color var(--dur)}
+.row:hover{background:var(--accent-wash)}
+.others{grid-column:1/-1;align-self:end;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line);font-size:var(--t-sm)}
+.others b{font-weight:600;color:var(--ink)}
+.row .name{display:block;font-size:var(--t-md);font-weight:600;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
 .row .prog{display:block;font-size:var(--t-sm);line-height:1.4}
 .row .fit{margin-top:var(--s2)}
 .val{display:block;font-size:var(--t-md);font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
@@ -102,10 +102,10 @@ h2{font-size:var(--t-lg);line-height:1.2}
 .track{position:relative;display:block;height:6px;margin-block:var(--s2) var(--s1);border-radius:var(--r-pill);background:var(--line)}
 .track i{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:inherit;background:var(--accent)}
 .track.dot i{inset:-3px auto auto calc(var(--p) - 6px);width:12px;height:12px;border:2px solid var(--paper);background:var(--accent)}
+.list .empty{grid-column:1/-1}
 .empty{padding:var(--s7) var(--s4);text-align:center}
 
-/* Detail: a pane beside the list, a sheet on small screens */
-.pane{position:sticky;top:var(--s4);max-height:calc(100vh - 2*var(--s4));max-height:calc(100dvh - 2*var(--s4));overflow:auto;overscroll-behavior:auto;background:var(--well);border-radius:var(--r-lg)}
+/* Detail modal */
 .detail{padding:var(--s6)}
 .detail h2{font-size:var(--t-xl);line-height:1.08;letter-spacing:-.045em;margin-top:var(--s3)}
 .detail .lead{font-size:var(--t-md);color:var(--ink-2);margin-top:var(--s2)}
@@ -130,13 +130,15 @@ h2{font-size:var(--t-lg);line-height:1.2}
 .sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s5);margin-top:var(--s4)}
 .sources a{display:inline-block;padding-block:var(--s1);font-size:var(--t-sm);font-weight:500;line-height:1.4;overflow-wrap:anywhere}
 .sources span{display:block}
-dialog{width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--paper);color:var(--ink-2);overflow:auto;overscroll-behavior:contain}
+dialog{width:min(50rem,calc(100% - 3rem));max-width:none;max-height:calc(100vh - 3rem);max-height:calc(100dvh - 3rem);margin:auto;border:0;border-radius:var(--r-lg);padding:0;background:var(--paper);color:var(--ink-2);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:oklch(22% .035 264 / .5)}
+body:has(dialog[open]){overflow-y:hidden}
 dialog[open]{animation:rise 220ms cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{transform:translateY(1.5rem);opacity:0}}
-.sheet-bar{position:sticky;top:0;z-index:1;background:var(--paper);padding:var(--s3) var(--gutter)}
-.back{height:2.75rem;border:0;border-radius:var(--r-md);padding-inline:var(--s4);background:var(--accent-wash);color:var(--accent-deep);font-weight:500}
+.sheet-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;height:0}
+.back{flex:none;height:2.75rem;margin:var(--s4) var(--s4) 0 0;border:0;border-radius:var(--r-md);padding-inline:var(--s4);background:var(--accent-wash);color:var(--accent-deep);font-weight:500}
 .back:hover{background:var(--band)}
-dialog .detail{padding:var(--s3) var(--gutter) var(--s7)}
+.detail h2{max-width:calc(100% - 3rem)}
 dialog .strip i.me{box-shadow:0 0 0 3px var(--paper)}
 
 /* Method */
@@ -154,7 +156,7 @@ summary:hover{color:var(--accent-deep)}
 }
 @media(max-width:73.99rem){.facts{margin-top:var(--s6)}}
 @media(max-width:64rem){
-  .work,.method{grid-template-columns:minmax(0,1fr)}.pane{display:none}.method h2{max-width:none}
+  .method{grid-template-columns:minmax(0,1fr)}.method h2{max-width:none}
 }
 @media(max-width:60rem){
   .intro{grid-template-columns:minmax(0,1fr);padding-block:var(--s5) var(--s6)}
@@ -166,12 +168,14 @@ summary:hover{color:var(--accent-deep)}
   .plot .flip button{position:static;margin-left:var(--s1);align-items:flex-start}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:52rem){.list,.controls{grid-template-columns:minmax(0,1fr)}.list{gap:var(--s3)}}
 @media(max-width:36rem){
   :root{--gutter:1rem;--t-xl:1.75rem;--t-lg:1.1875rem;--s8:3.5rem}
   .tail{display:none}.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.two .field{padding-inline:var(--s2)}
   .band{background:var(--band);padding-bottom:var(--s5)}
   .chart{padding:var(--s5) var(--s4)}.chip{padding-inline:var(--s3)}
-  .row{grid-template-columns:minmax(0,1fr) 7.5rem;padding-inline:var(--s2);gap:var(--s3)}
+  .row{grid-template-columns:minmax(0,1fr) 7.5rem;padding:var(--s4);gap:var(--s4) var(--s3)}
+  dialog{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0}.detail{padding:var(--s5) var(--s4) var(--s7)}
   .stand{gap:var(--s5) var(--s4)}.sources{grid-template-columns:minmax(0,1fr)}
   .parts li{grid-template-columns:7.5rem minmax(0,1fr) 3rem}
 }
@@ -195,15 +199,14 @@ summary:hover{color:var(--accent-deep)}
 <div class="seg" role="group" aria-label="Sort and compare by"><button type="button" data-sort="coopRank">Co-op</button><button type="button" data-sort="deadline">Deadline</button><button type="button" data-sort="cs">CS rank</button><button type="button" data-sort="tuition">Tuition</button></div>
 <div class="two"><input id="query" name="query" class="field" type="search" autocomplete="off" aria-label="Search university, city or program" placeholder="Search AI, Ottawa…"><select class="field" id="workFilter" name="work" aria-label="Work experience"><option value="all">All pathways</option><option value="formal">Formal co-op only</option><option value="internship">Paid internship</option><option value="none">No confirmed co-op</option></select></div>
 <div class="status"><span id="count" aria-live="polite"></span><button type="button" class="link" id="direction" aria-describedby="dirHint"></button><span id="dirHint" hidden>Reverses the order</span></div></div>
-<ol class="list" id="rows"></ol></section>
-<aside class="pane" id="pane" aria-label="Selected university" tabindex="0"></aside></div>
+<ol class="list" id="rows"></ol></section></div>
 <section class="method" id="method" aria-labelledby="methodTitle"><div><h2 id="methodTitle">Methodology, data limitations &amp; interpretation</h2><p class="quiet">Official program, admissions, calendar, fee and co-op pages are linked per university. External corroboration included where available; figures that could not be independently established are flagged.</p></div><div>
 <details id=scoreMethod><summary>Co-op &amp; industry score (100)</summary><div class="prose"><p>A comparative editorial assessment of the selected graduate programs, not an official Canadian league table. Scores do not use your GPA or personal city preferences.</p><ul><li>45 points: formal paid work-integrated structure and length</li><li>35 points: quality and specificity of outcome evidence, including published work terms or placement data</li><li>20 points: documented employer access and institutional industry links</li></ul><p>Unconfirmed graduate co-op is not inferred from undergraduate programs. Ties use CS rank. Higher score = stronger evidence, not a predicted job probability.</p></div></details>
 <details><summary>Computer science rankings</summary><div class="prose"><p>One consistent metric: <a href="https://edurank.org/cs/ca/" target="_blank" rel="noopener">EduRank 2026 Computer Science research rank</a>, updated March 15, 2026. Individual institution profiles are linked in each entry. Research rank is not program-level teaching quality or co-op success.</p><p>UBCO uses parent UBC ranking; Northeastern uses US parent ranking (no separate Vancouver figure). TMU appears under its former name Ryerson. Rank numbers are global, not Canadian.</p></div></details>
 <details><summary>Tuition, timing &amp; eligibility</summary><div class="prose"><p>Totals use latest accessible published international rates, usually 2026–27. Some include mandatory fees; uncertain durations and co-op charges are identified per entry. No future rate or admission probability is invented. Fees may change. Living costs excluded.</p><p>Annual deadlines are projected into Fall 2027, marked separately from cycle-specific dates. Apply before the stated date when possible. Final-year grades are unknown: admission fit is based on 7.3 CGPA and official qualification rules, not a mechanical conversion to percentage. A target is not a safety.</p></div></details>
 </div></section>
 </main>
-<dialog id="sheet" aria-label="University details"><div class="sheet-bar"><button type="button" class="back" id="close">Back to list</button></div><div id="sheetBody"></div></dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-bar"><button type="button" class="back" id="close">Close</button></div><div id="sheetBody"></div></dialog>
 <script>
 const universities = [
 {
@@ -320,16 +323,15 @@ const scope=u=>u.rankScope||"Canada #"+u.countryRank;
 
 // One definition per measure drives the sort control, the list and the detail strips.
 const measures={
- coopRank:{label:"Co-op + industry",order:["Strongest first","Weakest first"],value:u=>u.score+"/100",note:u=>u.work,pos:u=>u.score,kind:"bar",place:n=>nth(n)+" of 10"},
- deadline:{label:"Deadline",order:["Earliest first","Latest first"],value:u=>date(u.deadline),note:u=>u.deadlineType,pos:u=>datePos(u.deadline),kind:"dot",place:n=>nth(n)+" to close"},
- cs:{label:"CS world rank",order:["Highest ranked first","Lowest ranked first"],value:u=>"#"+u.cs,note:scope,pos:u=>u.cs/maxCs*100,kind:"dot",place:n=>nth(n)+" of 10"},
- tuition:{label:"Total tuition / fees (CAD)",order:["Lowest cost first","Highest cost first"],value:u=>cad(u.tuition),note:u=>u.tuitionType,pos:u=>u.tuition/maxTuition*100,kind:"bar",place:n=>nth(n)+" lowest"}
+ coopRank:{short:"Co-op",label:"Co-op + industry",order:["Strongest first","Weakest first"],value:u=>u.score+"/100",note:u=>u.work,pos:u=>u.score,kind:"bar",place:n=>nth(n)+" of 10"},
+ deadline:{short:"Deadline",label:"Deadline",order:["Earliest first","Latest first"],value:u=>date(u.deadline),note:u=>u.deadlineType,pos:u=>datePos(u.deadline),kind:"dot",place:n=>nth(n)+" to close"},
+ cs:{short:"CS rank",label:"CS world rank",order:["Highest ranked first","Lowest ranked first"],value:u=>"#"+u.cs,note:scope,pos:u=>u.cs/maxCs*100,kind:"dot",place:n=>nth(n)+" of 10"},
+ tuition:{short:"Tuition",label:"Total tuition / fees (CAD)",order:["Lowest cost first","Highest cost first"],value:u=>cad(u.tuition),note:u=>u.tuitionType,pos:u=>u.tuition/maxTuition*100,kind:"bar",place:n=>nth(n)+" lowest"}
 };
 const compare=(k,a,b)=>typeof a[k]==="number"?a[k]-b[k]:a[k].localeCompare(b[k]);
 const placeOf=(k,u)=>1+universities.filter(v=>compare(k,v,u)<0).length;
 
-const wide=matchMedia("(min-width:64.01rem)");
-let sortKey="coopRank",ascending=true,fit="all",selected=universities.find(u=>"#"+u.id===location.hash)?.id||null;
+let sortKey="coopRank",ascending=true,fit="all";
 
 function filtered(){
  const q=$("query").value.toLowerCase().trim(),work=$("workFilter").value;
@@ -338,29 +340,23 @@ function filtered(){
 }
 function render(){
  const list=filtered(),m=measures[sortKey],shown=new Set(list.map(u=>u.id));
- if(!shown.has(selected)&&list.length)selected=list[0].id;
  $("count").textContent=list.length+" of "+universities.length+" universities";
  $("direction").textContent=(ascending?"↑ ":"↓ ")+m.order[ascending?0:1];
  document.querySelectorAll("[data-sort]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sort===sortKey));
  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.fit||"all")===fit));
- $("rows").innerHTML=list.map(u=>`<li><button type="button" class="row" data-id="${u.id}"><span><span class="name">${esc(u.name)}</span><span class="prog">${txt(u.program)}</span><span class="fit ${u.fit.toLowerCase()}">${esc(u.fit)}</span></span><span><span class="val">${m.value(u)}</span><span class="track ${m.kind}" aria-hidden="true"><i style="--p:${m.pos(u)}%"></i></span><span class="quiet">${txt(m.note(u))}</span></span></button></li>`).join("")||'<li class="empty"><p>No universities match these filters. Try broadening your search.</p><button type="button" class="link" id="reset">Clear filters</button></li>';
+ $("rows").innerHTML=list.map(u=>`<li><button type="button" class="row" data-id="${u.id}"><span><span class="name">${esc(u.name)}</span><span class="prog">${txt(u.program)}</span><span class="fit ${u.fit.toLowerCase()}">${esc(u.fit)}</span></span><span><span class="val">${m.value(u)}</span><span class="track ${m.kind}" aria-hidden="true"><i style="--p:${m.pos(u)}%"></i></span><span class="quiet">${txt(m.note(u))}</span></span><span class="others">${Object.entries(measures).filter(([k])=>k!==sortKey).map(([,o])=>`<span><span class="quiet">${o.short}</span><b>${o.value(u)}</b></span>`).join("")}</span></button></li>`).join("")||'<li class="empty"><p>No universities match these filters. Try broadening your search.</p><button type="button" class="link" id="reset">Clear filters</button></li>';
  document.querySelectorAll("#plot li").forEach(li=>li.classList.toggle("off",!shown.has(li.dataset.uni)));
- mark();
-}
-function mark(){
- document.querySelectorAll("#rows .row").forEach(b=>b.setAttribute("aria-current",wide.matches&&b.dataset.id===selected));
- document.querySelectorAll("#plot li").forEach(li=>li.classList.toggle("on",wide.matches&&li.dataset.uni===selected));
- if($("pane").dataset.showing!==selected){$("pane").dataset.showing=selected;$("pane").innerHTML=detail(universities.find(u=>u.id===selected));$("pane").scrollTop=0}
 }
 function select(id){
- selected=id;history.replaceState(null,"","#"+id);mark();
- if(!wide.matches){$("sheetBody").innerHTML=detail(universities.find(u=>u.id===id));$("sheet").showModal();$("sheet").scrollTop=0}
+ history.replaceState(null,"","#"+id);
+ $("sheetBody").innerHTML=detail(universities.find(u=>u.id===id));
+ $("sheet").showModal();$("sheet").scrollTop=0;
 }
 function sources(u){return [...u.sources,["EduRank individual CS profile",u.rankUrl],...(u.rankScope?.includes("US")?[["EduRank US CS comparison","https://edurank.org/cs/us/"]]:[["EduRank Canada CS comparison","https://edurank.org/cs/ca/"]])].map(([l,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a><span class="quiet">${esc(new URL(url).hostname.replace(/^www\./,""))}</span></li>`).join("")}
 function detail(u){
  const stand=Object.entries(measures).map(([k,m])=>`<div><dt>${m.label}</dt><dd><span class="val">${m.value(u)}</span><span class="strip" aria-hidden="true">${universities.filter(v=>v!==u).map(v=>`<i style="--p:${m.pos(v)}%"></i>`).join("")}<i class="me" style="--p:${m.pos(u)}%"></i></span><span class="quiet">${m.place(placeOf(k,u))}. ${txt(m.note(u))}</span></dd></div>`).join("");
  const parts=[["Work structure",45],["Outcome evidence",35],["Employer access",20]].map(([l,max],i)=>`<li><span>${l}</span><span class="track" aria-hidden="true"><i style="--p:${u.scores[i]/max*100}%"></i></span><b>${u.scores[i]}/${max}</b></li>`).join("");
- return `<article class="detail"><span class="fit ${u.fit.toLowerCase()}">${esc(u.fit)}</span><h2>${esc(u.name)}</h2><p class="lead">${txt(u.program)}</p><p class="quiet">${esc(u.city)}, ${esc(u.province)}. ${txt(u.duration)}</p>
+ return `<article class="detail"><span class="fit ${u.fit.toLowerCase()}">${esc(u.fit)}</span><h2 id="sheetTitle">${esc(u.name)}</h2><p class="lead">${txt(u.program)}</p><p class="quiet">${esc(u.city)}, ${esc(u.province)}. ${txt(u.duration)}</p>
  <div class="next"><b>Recommended next step</b><p>${esc(u.next)}</p></div>
  <dl class="stand">${stand}</dl><p class="quiet key">Grey dots are the other ${universities.length-1} universities.</p>
  <section><h3>Admission fit</h3><p>${esc(u.fitNote)}</p></section>
@@ -386,10 +382,12 @@ document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.c
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(b){sortKey=b.dataset.sort;ascending=true;render()}});
 $("direction").addEventListener("click",()=>{ascending=!ascending;render()});
 $("rows").addEventListener("click",e=>{if(e.target.id==="reset"){$("query").value="";$("workFilter").value="all";fit="all";render();$("query").focus();return}const b=e.target.closest("[data-id]");if(b)select(b.dataset.id)});
-$("plot").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;select(b.dataset.id);if(wide.matches)$("work").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("plot").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)select(b.dataset.id)});
 $("close").addEventListener("click",()=>$("sheet").close());
-wide.addEventListener("change",()=>{if($("sheet").open)$("sheet").close();mark()});
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
+$("sheet").addEventListener("close",()=>history.replaceState(null,"",location.pathname+location.search));
 $("methodBtn").addEventListener("click",()=>{$("scoreMethod").open=true;$("method").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 drawChart();render();
+if(universities.some(u=>"#"+u.id===location.hash))select(location.hash.slice(1));
 </script>
 </body></html>
