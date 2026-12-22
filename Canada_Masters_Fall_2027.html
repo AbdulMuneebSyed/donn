@@ -1,220 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#c5cdd4"><title>Canada Masters — Fall 2027 Decision Dashboard</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa"><title>Canada Masters — Fall 2027 Decision Dashboard</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · v2.0.0 · redesign: full · genre: editorial · theme: Almanac · deal: manual · shape: app screen · signature: the deadline chart, January to June 2027 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, dense rows; figures moved to tabular mono and each row restacked on phones */
+/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: custom · shape: app screen · signature: the deadline chart, coloured by admission fit */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, a bright app look is common; the chart leads and its colours carry into every row */
 :root{
   color-scheme:light;
-  --color-paper:oklch(84% .012 245);--color-paper-2:oklch(88% .011 245);--color-paper-3:oklch(77% .012 245);
-  --color-sheet:oklch(93.5% .008 245);--color-field:oklch(96.5% .006 245);
-  --color-ink:oklch(16% .02 245);--color-ink-2:oklch(24% .018 245);--color-muted:oklch(38% .016 245);
-  --color-rule:oklch(73% .013 240);--color-rule-2:oklch(32% .018 240);
-  --color-accent:oklch(45% .18 350);--color-accent-2:oklch(37% .16 350);--color-accent-ink:oklch(97% .006 245);--color-focus:oklch(46% .19 350);
-  --color-scrim:oklch(16% .02 245 / .6);
-  --font-display:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
-  --font-body:"Newsreader",ui-serif,Georgia,serif;
-  --font-num:"IBM Plex Mono",ui-monospace,monospace;
-  --text-xs:.875rem;--text-sm:.9375rem;--text-base:1.0625rem;--text-md:1.1875rem;--text-lg:1.4375rem;--text-xl:1.75rem;--text-2xl:2.75rem;
+  --paper:oklch(97.4% .006 255);--surface:oklch(99.6% .002 255);--well:oklch(96% .009 255);
+  --ink:oklch(22% .03 262);--ink-2:oklch(36% .025 260);--muted:oklch(49% .02 258);
+  --line:oklch(92% .009 255);--edge:oklch(66% .02 257);
+  --accent:oklch(52% .2 260);--accent-deep:oklch(44% .19 262);--accent-wash:oklch(95.5% .025 258);--on-accent:oklch(99% .004 255);
+  --target:oklch(60% .14 158);--target-ink:oklch(40% .1 158);--target-wash:oklch(95% .045 160);
+  --cond:oklch(74% .15 75);--cond-ink:oklch(44% .09 65);--cond-wash:oklch(96.2% .035 85);
+  --reach:oklch(64% .19 18);--reach-ink:oklch(46% .16 18);--reach-wash:oklch(95.5% .025 15);
+  --scrim:oklch(22% .03 262 / .4);
+  --shadow:0 1px 2px oklch(22% .03 262 / .05),0 4px 16px -6px oklch(22% .03 262 / .08);
+  --shadow-up:0 2px 4px oklch(22% .03 262 / .06),0 12px 28px -10px oklch(22% .03 262 / .2);
+  --font:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --t-xs:.8125rem;--t-sm:.875rem;--t-base:1rem;--t-md:1.0625rem;--t-lg:1.375rem;--t-xl:1.625rem;--t-2xl:3rem;
   --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;
-  --radius:2px;--hair:1px solid var(--color-rule);--firm:2px solid var(--color-rule-2);
-  --page:86rem;--gutter:2rem;--dur:120ms;
+  --r-lg:16px;--r-md:10px;--r-pill:999px;--page:80rem;--gutter:2rem;--dur:150ms;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scroll-padding-top:1rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font:400 var(--text-base)/1.5 var(--font-body);font-optical-sizing:auto}
-h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--color-ink);margin:0;overflow-wrap:break-word;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink-2);font:400 var(--t-base)/1.55 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;color:var(--ink);margin:0;overflow-wrap:break-word;min-width:0;letter-spacing:-.02em}
 p{margin:0}
 button,input,select{font:inherit;color:inherit;touch-action:manipulation}
 button,select,summary{cursor:pointer}
-a{color:var(--color-ink);text-decoration:underline 1px var(--color-accent);text-underline-offset:.15em;touch-action:manipulation}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
-::selection{background:var(--color-accent);color:var(--color-accent-ink)}
-.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
-.line2{font-size:var(--text-xs);line-height:1.4;color:var(--color-muted)}
+a{color:var(--accent-deep);text-decoration:none;touch-action:manipulation}
+a:hover{text-decoration:underline;text-underline-offset:.2em}
+.method p a{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+.line2{font-size:var(--t-xs);line-height:1.45;color:var(--muted)}
 
-/* Masthead */
 .top,main{max-width:calc(var(--page) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
-.top{padding-block:var(--s4);display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4)}
-.brand{font:600 var(--text-base)/1.3 var(--font-display);color:var(--color-ink)}
-.brand small{font:400 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted);margin-left:var(--s3)}
-.asof{font-size:var(--text-sm);color:var(--color-muted)}
+.top{padding-block:var(--s5) 0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);font-size:var(--t-sm)}
+.brand{font-weight:600;color:var(--ink)}
+.brand small{font-size:inherit;font-weight:400;color:var(--muted);margin-left:var(--s2)}
+.asof{color:var(--muted)}
 main{padding-bottom:var(--s7)}
-.hero{border-top:var(--firm);padding-block:var(--s5) var(--s6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5) var(--s7);align-items:end}
-h1{font-size:var(--text-2xl);line-height:1;letter-spacing:-.035em;margin-bottom:var(--s3)}
-.sub{max-width:62ch}
-.profile{font-size:var(--text-sm);line-height:1.5;border-left:var(--hair);padding-left:var(--s5)}
-.profile strong{display:block;font:600 var(--text-sm)/1.5 var(--font-display);color:var(--color-ink)}
-.profile b{font:500 var(--text-xs)/1 var(--font-num);color:var(--color-ink)}
+.hero{padding-block:var(--s7) var(--s6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5) var(--s7);align-items:end}
+h1{font-size:var(--t-2xl);line-height:1.02;letter-spacing:-.045em;margin-bottom:var(--s4)}
+.sub{max-width:62ch;font-size:var(--t-md)}
+.profile{font-size:var(--t-sm);line-height:1.65;color:var(--muted)}
+.profile strong,.profile b{font-weight:600;color:var(--ink)}
+.profile strong{display:block}
 
 /* Deadline chart */
-.calendar,.panel{background:var(--color-sheet);border-top:var(--firm)}
-.calendar{padding:var(--s5);margin-bottom:var(--s5)}
-.calendar-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s5);flex-wrap:wrap}
-.calendar h2{font-size:var(--text-lg);line-height:1.15;letter-spacing:-.02em}
-.plot{position:relative;list-style:none;margin:var(--s4) 0 0;padding:0;height:calc(var(--levels,5)*3.1rem + .5rem);border-bottom:2px solid var(--color-accent)}
-.plot li{position:absolute;bottom:0;left:var(--x);height:calc(var(--level)*3.1rem);border-left:1px solid var(--color-accent)}
-.plot button{display:flex;flex-direction:column;align-items:flex-start;min-height:2.75rem;padding:0 var(--s2);border:0;background:transparent;text-align:left;white-space:nowrap;line-height:1.3}
-.plot .who{font:600 var(--text-sm)/1.35 var(--font-display);color:var(--color-ink)}
-.plot .when{font:400 var(--text-xs)/1.35 var(--font-num);color:var(--color-muted)}
-.plot button:hover .who{text-decoration:underline 2px var(--color-accent);text-underline-offset:.15em}
-.plot .off{border-color:var(--color-rule)}.plot .off .who{color:var(--color-muted);font-weight:500}
-.months{position:relative;height:1.75rem;font-size:var(--text-xs);color:var(--color-muted)}
-.months span{position:absolute;left:var(--x);padding:var(--s1) 0 0 var(--s2);border-left:var(--hair)}
-
-/* Summary figures */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:var(--s5) 0 0;border-top:var(--hair);padding-top:var(--s4)}
-.stat{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s3);align-content:start;padding-inline:var(--s4)}
-.stat:first-child{padding-left:0}.stat+.stat{border-left:var(--hair)}
-.stat strong{grid-row:1/3;font:500 var(--text-lg)/1.2 var(--font-num);letter-spacing:-.04em;color:var(--color-ink);white-space:nowrap}
-.stat small{font-size:var(--text-sm);line-height:1.35;color:var(--color-ink)}
-.stat .hint{font-size:var(--text-xs);line-height:1.35;color:var(--color-muted)}
-.notice{display:grid;grid-template-columns:max-content minmax(0,75ch);justify-content:start;gap:var(--s4);margin-bottom:var(--s6);font-size:var(--text-base)}
-.notice b{font:600 var(--text-base)/1.5 var(--font-display);color:var(--color-accent)}
+.calendar{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:var(--s6)}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5);flex-wrap:wrap}
+.calendar h2{font-size:var(--t-lg);line-height:1.2}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.plot{position:relative;list-style:none;margin:var(--s4) 0 0;padding:0;height:calc(var(--levels,5)*3rem + .5rem);border-bottom:2px solid var(--line)}
+.plot li{--c:var(--cond);position:absolute;bottom:-2px;left:var(--x);height:calc(var(--level)*3rem);border-left:2px solid var(--c);transition:opacity var(--dur)}
+.plot .target{--c:var(--target)}.plot .reach{--c:var(--reach)}
+.plot button{display:flex;flex-direction:column;align-items:flex-start;min-height:2.75rem;margin-left:var(--s1);padding:var(--s1) var(--s2);border:0;border-radius:var(--r-md);background:transparent;text-align:left;white-space:nowrap;line-height:1.3;transition:background-color var(--dur)}
+.plot button:hover{background:var(--well)}
+.plot .who{font-size:var(--t-sm);font-weight:600;color:var(--ink)}
+.plot .when{font-size:var(--t-xs);color:var(--muted)}
+.plot .off{--c:var(--line)}.plot .off .who{color:var(--muted);font-weight:400}
+.months{position:relative;height:1.75rem;font-size:var(--t-xs);color:var(--muted)}
+.months span{position:absolute;left:var(--x);padding-top:var(--s2)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin-top:var(--s6)}
+.stat strong{display:block;font-size:var(--t-xl);font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat small{display:block;font-size:var(--t-sm);color:var(--ink-2)}
+.stat .hint{font-size:var(--t-xs);color:var(--muted)}
+.notice{margin-top:var(--s4);padding:var(--s4) var(--s6);border-radius:var(--r-lg);background:var(--cond-wash);color:var(--cond-ink);font-size:var(--t-sm);display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s4)}
+.notice b{font-weight:600}
 
 /* Controls */
-.tools{padding:var(--s5) var(--s5) var(--s4);display:flex;flex-wrap:wrap;gap:var(--s4) var(--s3);align-items:end}
+.panel{margin-top:var(--s7)}
+.tools{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s3);align-items:end}
 .tools>div{display:flex;flex-direction:column;gap:var(--s1)}
-.tools label{font-size:var(--text-sm);color:var(--color-muted)}
+.tools label{font-size:var(--t-xs);color:var(--muted)}
 .search{flex:1;min-width:14rem}
-.field,.direction,.rowbtn,.close,.dialog-footer button{height:2.5rem;border-radius:var(--radius)}
-.field,.direction{border:1px solid var(--color-muted);background:var(--color-field);padding-inline:var(--s3);font-size:1rem}
+.field,.direction{height:2.75rem;border:1px solid var(--edge);border-radius:var(--r-md);background:var(--surface);padding-inline:var(--s3)}
+.field:hover,.direction:hover{border-color:var(--ink-2)}
 .search .field{width:100%}
-.field::placeholder{color:var(--color-muted);opacity:1}
+.field::placeholder{color:var(--muted);opacity:1}
 .field:focus-visible{outline-offset:-1px}
-.direction,.rowbtn,.close,.dialog-footer button{font:500 var(--text-sm)/1 var(--font-display);white-space:nowrap;transition:background-color var(--dur)}
-.direction{min-width:8.25rem}
-.direction:hover,.rowbtn:hover,.close:hover{background:var(--color-paper)}
-.direction:active,.rowbtn:active,.close:active{background:var(--color-paper-3)}
-.tools .count{align-self:flex-end;min-height:2.5rem;justify-content:center;font-size:var(--text-sm);color:var(--color-muted);white-space:nowrap}
-.toolbar2{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:0 var(--s5) var(--s3);font-size:var(--text-sm);color:var(--color-muted)}
+.direction{min-width:8.25rem;font-size:var(--t-sm);font-weight:500;white-space:nowrap}
+.direction:active{background:var(--well)}
+.toolbar2{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);margin-top:var(--s3);font-size:var(--t-sm);color:var(--muted)}
+.toolbar2 .count{color:var(--ink);font-weight:500;margin-right:var(--s3);white-space:nowrap}
+.toolbar2 button{border:0;background:transparent;border-radius:var(--r-md);padding:var(--s2) 0;color:var(--accent-deep);font-weight:500;white-space:nowrap}
+.toolbar2 button:hover{text-decoration:underline;text-underline-offset:.2em}
 .by-block{display:none}
-.toolbar2 button{border:0;background:transparent;padding:var(--s2) 0;color:var(--color-ink);white-space:nowrap;text-decoration:underline 1px var(--color-accent);text-underline-offset:.15em}
-.toolbar2 button:hover{text-decoration-thickness:2px}
 
-/* Table */
-table{border-collapse:collapse;width:100%;text-align:left}
-th,td{padding:var(--s4) var(--s3);vertical-align:top}
-th:first-child,td:first-child{padding-left:var(--s5)}th:last-child,td:last-child{padding-right:var(--s5)}
-thead th{position:sticky;top:0;z-index:1;background:var(--color-sheet);box-shadow:inset 0 -2px var(--color-rule-2);padding-block:var(--s2);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted);white-space:nowrap;vertical-align:middle}
-thead button{display:flex;align-items:center;gap:var(--s2);border:0;background:transparent;padding:var(--s2) 0;font:inherit;color:inherit}
-thead button:hover{color:var(--color-ink)}
-thead button.active{color:var(--color-ink);box-shadow:0 2px var(--color-accent)}
-.sort-arrow{font-family:var(--font-num)}
-.r{text-align:right}.r button{margin-left:auto}
-tbody td{border-bottom:var(--hair)}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:var(--color-paper-2)}
-.school{font:600 var(--text-md)/1.25 var(--font-display);letter-spacing:-.01em;color:var(--color-ink)}
-.program{line-height:1.35;margin:.15rem 0;max-width:22rem}
-.date,.rank,.money{font:500 var(--text-base)/1.4 var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--color-ink);white-space:nowrap}
-.rankspan{font-size:var(--text-xs);font-weight:400;color:var(--color-muted);margin-left:var(--s2)}
-.bar{height:3px;background:var(--color-rule);width:8rem;margin:var(--s1) 0 var(--s2)}
-.bar>i{display:block;height:100%;background:var(--color-ink)}.bar.none>i{background:var(--color-muted)}
-.work{font-size:var(--text-sm);line-height:1.35;color:var(--color-ink)}
-.fit{display:inline-block;font:500 var(--text-xs)/1 var(--font-display);padding:.35rem .5rem;border:1px solid var(--color-rule-2);border-radius:var(--radius);color:var(--color-ink);white-space:nowrap}
-.fit.target{background:var(--color-ink);color:var(--color-sheet);border-color:var(--color-ink)}
-.fit.reach{border-style:dashed;border-color:var(--color-muted);color:var(--color-muted)}
-.rowbtn,.close{border:1px solid var(--color-ink);background:transparent;color:var(--color-ink);padding-inline:var(--s3)}
-.empty{text-align:center;padding:var(--s7) var(--s5)!important}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s5);padding:var(--s4) var(--s5);border-top:var(--firm);font-size:var(--text-xs);color:var(--color-muted)}
+/* University rows */
+table{border-collapse:separate;border-spacing:0 var(--s2);width:100%;text-align:left}
+th,td{padding:var(--s4) var(--s3);vertical-align:middle}
+th:first-child,td:first-child{padding-left:var(--s5)}th:last-child,td:last-child{padding-right:var(--s5);text-align:right}
+thead th{position:sticky;top:0;z-index:1;background:var(--paper);padding-block:var(--s1);font-size:var(--t-xs);font-weight:400;color:var(--muted);white-space:nowrap}
+thead button{display:flex;align-items:center;gap:var(--s1);border:0;background:transparent;border-radius:var(--r-md);padding:var(--s2) 0;color:inherit}
+thead button:hover,thead button.active{color:var(--ink)}thead button.active{font-weight:600}
+thead .active .sort-arrow{color:var(--accent)}
+tbody tr{border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow);transition:box-shadow var(--dur)}
+tbody tr[data-id]{cursor:pointer}
+tbody tr[data-id]:hover{box-shadow:var(--shadow-up)}
+tbody td:first-child{border-radius:var(--r-lg) 0 0 var(--r-lg)}tbody td:last-child{border-radius:0 var(--r-lg) var(--r-lg) 0}
+tbody td.empty{border-radius:var(--r-lg);text-align:center;padding:var(--s7) var(--s5)}
+.school{font-size:var(--t-md);font-weight:600;letter-spacing:-.015em;line-height:1.35;color:var(--ink)}
+.program{font-size:var(--t-sm);line-height:1.45}
+.date,.rank,.money{font-weight:600;line-height:1.4;color:var(--ink);white-space:nowrap}
+.rankspan{font-size:var(--t-xs);font-weight:400;color:var(--muted);margin-left:var(--s2)}
+.bar{height:6px;width:9rem;max-width:100%;margin:var(--s1) 0;border-radius:var(--r-pill);background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:inherit;background:var(--accent)}.bar.none>i{background:var(--edge)}
+.fit{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:1;letter-spacing:0;padding:.4rem .65rem;border-radius:var(--r-pill);background:var(--cond-wash);color:var(--cond-ink);white-space:nowrap}
+.fit.target{background:var(--target-wash);color:var(--target-ink)}
+.fit.reach{background:var(--reach-wash);color:var(--reach-ink)}
+.rowbtn,.close{border:0;border-radius:var(--r-md);background:var(--accent-wash);color:var(--accent-deep);font-size:var(--t-sm);font-weight:500;white-space:nowrap;transition:background-color var(--dur),color var(--dur)}
+.rowbtn{height:2.5rem;padding-inline:var(--s4)}
+.rowbtn:hover{background:var(--accent);color:var(--on-accent)}.rowbtn:active{background:var(--accent-deep);color:var(--on-accent)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s5);padding:var(--s2) var(--s5);font-size:var(--t-xs);color:var(--muted)}
 
-/* Method */
-.method{margin-top:var(--s6);border-top:var(--firm);border-bottom:var(--hair)}
-summary{font:600 var(--text-md)/1.3 var(--font-display);color:var(--color-ink);padding-block:var(--s4)}
-.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);padding-bottom:var(--s5);font-size:var(--text-sm)}
-.method-grid h3{font-size:var(--text-base);margin-bottom:var(--s2)}
+.method{margin-top:var(--s6);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding-inline:var(--s6)}
+summary{font-size:var(--t-md);font-weight:600;color:var(--ink);padding-block:var(--s5);border-radius:var(--r-lg)}
+.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);padding-bottom:var(--s6);font-size:var(--t-sm)}
+.method-grid h3{font-size:var(--t-base);margin-bottom:var(--s2)}
 .method-grid p+p{margin-top:var(--s3)}
 .method-grid ul{margin:var(--s3) 0;padding-left:1.1rem}
-.credit{margin-top:var(--s4);font-size:var(--text-xs);color:var(--color-muted);max-width:75ch}
+.credit{margin-top:var(--s5);font-size:var(--t-xs);color:var(--muted);max-width:75ch}
 
-/* Evidence sheet */
-dialog{width:min(48rem,calc(100% - 2rem));max-height:90vh;max-height:90dvh;border:0;border-top:2px solid var(--color-ink);border-radius:0;padding:0;background:var(--color-sheet);color:var(--color-ink-2);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:var(--color-scrim)}
-.dialog-head{position:sticky;top:0;z-index:2;background:var(--color-sheet);border-bottom:var(--firm);padding:var(--s5);display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s4)}
-.dialog-head h2{font-size:var(--text-xl);line-height:1.1;letter-spacing:-.02em;margin-bottom:var(--s1)}
-.close{flex:none;width:2.5rem;padding:0;font-size:var(--text-lg)}
-.dialog-body{padding:var(--s5)}
-.mini-stats,.score-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.mini,.scorepart{padding-inline:var(--s4)}
-.mini:first-child,.scorepart:first-child{padding-left:0}
-.mini+.mini,.scorepart+.scorepart{border-left:var(--hair)}
-.mini small{display:block;font-size:var(--text-sm);color:var(--color-muted)}
-.mini strong{display:block;font:500 var(--text-lg)/1.3 var(--font-num);letter-spacing:-.04em;color:var(--color-ink)}
-.action{margin:var(--s5) 0;padding:var(--s4);background:var(--color-paper);border-top:var(--firm)}
-.action b{display:block;font:600 var(--text-base)/1.4 var(--font-display);color:var(--color-ink)}
-.section{padding-block:var(--s4);border-top:var(--hair)}
-.section h3{font-size:var(--text-md);line-height:1.3;margin-bottom:var(--s2);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
-.section h3 .work{font-family:var(--font-body);font-weight:400;color:var(--color-muted)}
-.section p{max-width:70ch}.section p+p{margin-top:var(--s2)}
-.section p b{font:500 var(--text-sm)/1 var(--font-num);color:var(--color-ink)}
+/* Details slide in beside the list */
+dialog{width:min(42rem,100%);height:100vh;height:100dvh;max-width:none;max-height:none;margin:0 0 0 auto;border:0;padding:0;background:var(--surface);color:var(--ink-2);overflow:auto;overscroll-behavior:contain;border-radius:var(--r-lg) 0 0 var(--r-lg)}
+dialog[open]{animation:slide 220ms cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(2.5rem);opacity:0}}
+dialog::backdrop{background:var(--scrim)}
+.dialog-head{position:sticky;top:0;z-index:2;background:var(--surface);padding:var(--s6) var(--s6) var(--s4);display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s4)}
+.dialog-head h2{font-size:var(--t-xl);line-height:1.15;letter-spacing:-.03em;margin-bottom:var(--s1)}
+.dialog-head p{color:var(--muted)}
+.close{flex:none;width:2.5rem;height:2.5rem;font-size:var(--t-lg);line-height:1;background:var(--well);color:var(--ink)}
+.close:hover{background:var(--line)}
+.dialog-body{padding:var(--s2) var(--s6) var(--s6)}
+.mini-stats,.score-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.mini small{display:block;font-size:var(--t-xs);color:var(--muted)}
+.mini strong{display:block;font-size:var(--t-lg);font-weight:600;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+.action{margin:var(--s5) 0 var(--s2);padding:var(--s4) var(--s5);background:var(--accent-wash);border-radius:var(--r-md);color:var(--ink)}
+.action b{display:block;font-weight:600;color:var(--accent-deep)}
+.section{padding-block:var(--s5);border-top:1px solid var(--line)}
+.action+.section{border-top:0}
+.section h3{font-size:var(--t-md);line-height:1.4;margin-bottom:var(--s2);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+.section h3 .work{font-size:var(--t-sm);font-weight:400;letter-spacing:0;color:var(--muted)}
+.section p{max-width:68ch;font-size:.9375rem}.section p+p{margin-top:var(--s2)}
+.section p b{font-weight:600;color:var(--ink)}
 .score-breakdown{margin-top:var(--s4)}
-.scorepart{font-size:var(--text-sm);color:var(--color-muted)}
-.scorepart b{display:block;font:500 var(--text-md)/1.3 var(--font-num);color:var(--color-ink)}
-.source-list{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5)}
-.source-list a{display:block;padding-block:var(--s2);line-height:1.35;overflow-wrap:anywhere}
-.source-list small{display:block;font-size:var(--text-xs);color:var(--color-muted)}
-.dialog-footer{display:flex;justify-content:flex-end;padding-top:var(--s4);border-top:var(--hair)}
-.dialog-footer button{border:0;padding-inline:var(--s5);background:var(--color-accent);color:var(--color-accent-ink)}
-.dialog-footer button:hover{background:var(--color-accent-2)}
-.dialog-footer button:active{background:var(--color-ink)}
+.scorepart{font-size:var(--t-xs);color:var(--muted)}
+.scorepart b{display:block;font-size:var(--t-md);font-weight:600;color:var(--ink)}
+.source-list{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5)}
+.source-list a{display:block;padding-block:var(--s2);font-size:var(--t-sm);font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.source-list small{display:block;font-size:var(--t-xs);font-weight:400;color:var(--muted)}
+.dialog-footer{display:flex;justify-content:flex-end}
+.dialog-footer button{height:2.75rem;border:0;border-radius:var(--r-md);padding-inline:var(--s5);background:var(--accent);color:var(--on-accent);font-weight:500}
+.dialog-footer button:hover,.dialog-footer button:active{background:var(--accent-deep)}
 
-@media(max-width:79rem){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s4)}
-  .stat:nth-child(odd){padding-left:0;border-left:0}
-  /* each university becomes a labelled block, so nothing scrolls sideways */
-  table,tbody{display:block}thead,.by-head{display:none}.by-block{display:inline}
-  tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);padding:var(--s5);border-bottom:var(--firm)}
-  tbody tr:last-child{border-bottom:0}
-  tbody td,tbody td.r,tbody td:first-child,tbody td:last-child{display:block;padding:0;border:0;text-align:left}
-  tbody td:first-child{grid-column:1/-1}
-  tbody td[data-label]::before{content:attr(data-label);display:block;font-size:var(--text-sm);color:var(--color-muted)}
-  tbody td:last-child{align-self:end}
-  tbody td.empty{grid-column:1/-1;text-align:center;padding:var(--s6) 0!important}
-  .fit{margin-top:var(--s1)}
+@media(max-width:74rem){
+  /* rows become a grid of cards, so nothing scrolls sideways */
+  table{display:block;margin-top:var(--s3)}thead,.by-head{display:none}.by-block{display:inline}
+  tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+  tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);padding:var(--s5);align-content:start}
+  tbody td,tbody td:first-child,tbody td:last-child{display:block;padding:0;text-align:left}
+  tbody td:first-child,tbody td.empty{grid-column:1/-1}
+  tbody tr:has(.empty){grid-column:1/-1}tbody td.empty{text-align:center;padding-block:var(--s6)}
+  tbody td[data-label]::before{content:attr(data-label);display:block;font-size:var(--t-xs);color:var(--muted)}
+  .fit-cell{order:-1;grid-column:1/-1}.fit-cell[data-label]::before{display:none!important}
+  tbody td:last-child{grid-column:1/-1}.rowbtn{width:100%}
 }
 @media(max-width:60rem){
-  .hero{grid-template-columns:minmax(0,1fr);align-items:start}
-  .profile{border-left:0;padding-left:0;border-top:var(--hair);padding-top:var(--s3)}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:var(--s6)}
   .method-grid{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
   /* too narrow for an axis: the chart reads as a dated list */
-  .plot{height:auto;border-bottom:0;border-top:2px solid var(--color-accent);columns:2;column-gap:var(--s5)}
-  .plot li{position:static;height:auto;border-left:0;border-bottom:var(--hair);break-inside:avoid}
-  .plot button{width:100%;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:var(--s3);padding:0;white-space:normal}
-  .plot .when{flex:none;width:4rem}
+  .plot{height:auto;border:0;columns:2;column-gap:var(--s5)}
+  .plot li{position:static;height:auto;break-inside:avoid;margin-bottom:var(--s1)}
+  .plot button{width:calc(100% - var(--s1));flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:var(--s3);white-space:normal}
+  .plot .when{flex:none;width:3.25rem}
   .months{display:none}
-  .stats{border-top:0;padding-top:0}
-  .tools>div{flex:1 1 40%;min-width:0}.tools .field{width:100%;min-width:0}.tools .search{flex-basis:100%}.tools .count{flex:0 0 auto}
-  .direction{width:100%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools>div{flex:1 1 40%;min-width:0}.tools .field{width:100%;min-width:0}.tools .search{flex-basis:100%}.direction{width:100%}
 }
-@media(max-width:36rem){
-  :root{--gutter:1rem;--text-2xl:2.25rem}
+@media(max-width:42rem){
+  :root{--gutter:1rem;--t-2xl:2.375rem}
   .brand small{display:none}
-  .calendar{padding:var(--s4)}.tools{padding:var(--s4)}.toolbar2,.foot{padding-inline:var(--s4)}
-  .plot{columns:1}
-  .stats{grid-template-columns:minmax(0,1fr);row-gap:var(--s3)}
-  .stat{grid-template-columns:5.5rem minmax(0,1fr);padding-inline:0}.stat+.stat{border-left:0}
-  .notice{grid-template-columns:minmax(0,1fr);gap:0}
+  .calendar{padding:var(--s5) var(--s4)}.plot{columns:1}
+  .stats{gap:var(--s5) var(--s4);margin-top:var(--s5)}
+  .notice{grid-template-columns:minmax(0,1fr);gap:0;padding:var(--s4)}
   .tools>div{flex-basis:calc(50% - var(--s3))}.tools select.field{padding-inline:var(--s1)}
-  .tools>div:has(#sort){flex:1 1 11.5rem}.tools>div:has(#direction){flex:1 1 6.5rem}.direction{min-width:0;padding-inline:var(--s1)}.tools .count{flex:1 0 100%;min-height:0}
-  tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));padding:var(--s5) var(--s4)}
-  .dialog-head,.dialog-body{padding:var(--s4)}
-  .mini-stats,.score-breakdown{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
-  .mini,.scorepart{padding-inline:0}.mini+.mini,.scorepart+.scorepart{border-left:0}
-  .source-list{grid-template-columns:minmax(0,1fr)}
+  .tools>div:has(#sort){flex:1 1 11.5rem}.tools>div:has(#direction){flex:1 1 6.5rem}.direction{min-width:0;padding-inline:var(--s1)}
+  .by-block,.hint-end{display:none}
+  tbody{grid-template-columns:minmax(0,1fr)}
+  .foot{padding-inline:0}.method{padding-inline:var(--s4)}
+  dialog{border-radius:0}.dialog-head{padding:var(--s4)}.dialog-body{padding:var(--s2) var(--s4) var(--s5)}
+  .mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.source-list{grid-template-columns:minmax(0,1fr)}
 }
-@media(pointer:coarse){.field,.direction,.rowbtn,.close,.dialog-footer button{height:3rem}.close{width:3rem}.toolbar2 button{min-height:2.75rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(pointer:coarse){.rowbtn,.close,.toolbar2 button{min-height:2.75rem}.close{width:2.75rem}}
+@media(prefers-reduced-motion:reduce){*,dialog[open]{transition:none!important;animation:none!important}}
 </style></head>
 <body>
 <header><div class="top"><div class="brand">Canada Masters <small>Admissions research</small></div><div class="asof">Research dated Dec 22, 2026</div></div></header>
 <main>
 <div class="hero"><div><h1>Fall 2027 shortlist</h1><p class="sub">Compare the combined university list by graduate co-op and industry links, application deadlines, global computer science research rankings, and estimated total international tuition.</p></div><div class="profile"><strong>Muneeb, admission profile</strong><div><b>7.3/10</b> Osmania First Class, <b>IELTS 7.5</b></div><div>B.E. CSE (AI &amp; DS), Software/AI experience</div></div></div>
-<section class="calendar" aria-labelledby="calendarTitle"><div class="calendar-head"><h2 id="calendarTitle">Application deadlines, 2027</h2></div>
+<section class="calendar" aria-labelledby="calendarTitle"><div class="calendar-head"><h2 id="calendarTitle">Application deadlines, 2027</h2><div class="legend"><span class="fit target">Target</span><span class="fit conditional">Conditional</span><span class="fit reach">Reach</span></div></div>
 <ol class="plot" id="plot"></ol><div class="months" id="months" aria-hidden="true"></div>
 <div class="stats"><div class="stat"><strong id="total">10</strong><small>Universities compared</small><div class="hint">Merged shortlist</div></div><div class="stat"><strong id="coopCount">7</strong><small>Formal co-op programs</small><div class="hint">Required, optional or stream</div></div><div class="stat"><strong id="earliest">Jan 10</strong><small>Earliest application deadline</small><div class="hint">Carleton AI and UBC Okanagan</div></div><div class="stat"><strong id="targets">3</strong><small>Potential academic targets</small><div class="hint">No admission guarantee</div></div></div></section>
 <div class="notice"><b>Important:</b><span>TMU's MSc Computer Science has already closed to international Fall 2027 applicants. The Data Science & Analytics alternative is open. Most 2027–28 tuition rates are not yet published; older rates, estimates and unconfirmed figures are labelled, not treated as final.</span></div>
@@ -224,10 +214,10 @@ dialog::backdrop{background:var(--color-scrim)}
 <div><label for="fitFilter">Admission fit</label><select class="field" id="fitFilter"><option value="all">All admission fits</option><option value="Target">Target</option><option value="Conditional">Conditional</option><option value="Reach">Reach</option></select></div>
 <div><label for="sort">Sort by</label><select class="field" id="sort"><option value="coopRank">Co-op + industry rank</option><option value="deadline">Application deadline</option><option value="cs">CS world rank</option><option value="tuition">Total tuition</option></select></div>
 <div><label for="direction">Order</label><button type="button" class="direction" id="direction" aria-label="Toggle sort order">↑ Ascending</button></div>
-<div class="count" id="count" aria-live="polite"></div></div>
-<div class="toolbar2"><span><span class="by-head">Click a column header to sort, or open</span><span class="by-block">Open</span> a university to inspect its evidence.</span><button type="button" id="methodBtn">Ranking methodology</button></div>
+</div>
+<div class="toolbar2"><span><span class="count" id="count" aria-live="polite"></span><span class="by-head">Click a column header to sort, or open</span><span class="by-block">Open</span><span class="hint-end"> a university to inspect its evidence.</span></span><button type="button" id="methodBtn">Ranking methodology</button></div>
 <div class="table-scroll"><table><thead><tr>
-<th scope="col">University and recommended program</th><th scope="col" data-key="deadline"><button type="button" data-sort="deadline">Deadline <span class="sort-arrow">↕</span></button></th><th scope="col" data-key="coopRank"><button type="button" data-sort="coopRank">Co-op + industry <span class="sort-arrow">↕</span></button></th><th scope="col" class="r" data-key="cs"><button type="button" data-sort="cs">CS world rank <span class="sort-arrow">↕</span></button></th><th scope="col" class="r" data-key="tuition"><button type="button" data-sort="tuition">Total tuition / fees (CAD) <span class="sort-arrow">↕</span></button></th><th scope="col">Your fit</th><th scope="col">Evidence</th></tr></thead><tbody id="rows"></tbody></table></div>
+<th scope="col">University and recommended program</th><th scope="col">Your fit</th><th scope="col" data-key="deadline"><button type="button" data-sort="deadline">Deadline <span class="sort-arrow">↕</span></button></th><th scope="col" data-key="coopRank"><button type="button" data-sort="coopRank">Co-op + industry <span class="sort-arrow">↕</span></button></th><th scope="col" data-key="cs"><button type="button" data-sort="cs">CS world rank <span class="sort-arrow">↕</span></button></th><th scope="col" data-key="tuition"><button type="button" data-sort="tuition">Total tuition / fees (CAD) <span class="sort-arrow">↕</span></button></th><th scope="col">Evidence</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="foot"><span>CS rank: EduRank 2026. Co-op rank: evidence-based shortlist comparison.</span><span>CAD, international students. View details for fee breakdowns and sources.</span></div>
 </section>
 <details class="method" id="method"><summary>Methodology, data limitations & interpretation</summary><div class="method-grid"><section><h3>Co-op &amp; industry score (100)</h3><p>A comparative editorial assessment of the selected graduate programs, not an official Canadian league table. Scores do not use your GPA or personal city preferences.</p><ul><li>45 points: formal paid work-integrated structure and length</li><li>35 points: quality and specificity of outcome evidence, including published work terms or placement data</li><li>20 points: documented employer access and institutional industry links</li></ul><p>Unconfirmed graduate co-op is not inferred from undergraduate programs. Ties use CS rank. Higher score = stronger evidence, not a predicted job probability.</p></section><section><h3>Computer science rankings</h3><p>One consistent metric: <a href="https://edurank.org/cs/ca/" target="_blank" rel="noopener">EduRank 2026 Computer Science research rank</a>, updated March 15, 2026. Individual institution profiles are linked in each entry. Research rank is not program-level teaching quality or co-op success.</p><p>UBCO uses parent UBC ranking; Northeastern uses US parent ranking (no separate Vancouver figure). TMU appears under its former name Ryerson. Rank numbers are global, not Canadian.</p></section><section><h3>Tuition, timing &amp; eligibility</h3><p>Totals use latest accessible published international rates, usually 2026–27. Some include mandatory fees; uncertain durations and co-op charges are identified per entry. No future rate or admission probability is invented. Fees may change. Living costs excluded.</p><p>Annual deadlines are projected into Fall 2027, marked separately from cycle-specific dates. Apply before the stated date when possible. Final-year grades are unknown: admission fit is based on 7.3 CGPA and official qualification rules, not a mechanical conversion to percentage. A target is not a safety.</p></section></div></details>
@@ -349,7 +339,7 @@ function render(){
  $("count").textContent=filtered.length+" of "+universities.length+" universities";
  $("sort").value=sortKey;$("direction").textContent=ascending?"↑ Ascending":"↓ Descending";
  document.querySelectorAll("[data-sort]").forEach(b=>{const active=b.dataset.sort===sortKey;b.classList.toggle("active",active);b.querySelector(".sort-arrow").textContent=active?(ascending?"↑":"↓"):"↕";b.closest("th").setAttribute("aria-sort",active?(ascending?"ascending":"descending"):"none")});
- $("rows").innerHTML=filtered.map(u=>`<tr><td><div class="school">${esc(u.name)}</div><div class="program">${txt(u.program)}</div><div class="line2">${esc(u.city)}, ${esc(u.province)}. ${txt(u.duration)}</div></td><td data-label="Deadline"><div class="date">${date(u.deadline)}</div><div class="line2">${txt(u.deadlineType)}</div></td><td data-label="Co-op + industry"><div class="rank">#${u.coopRank}<span class="rankspan">${u.score}/100</span></div><div class="bar ${u.workType==="none"?"none":""}"><i style="width:${u.score}%"></i></div><div class="work">${esc(u.work)}</div><div class="line2">${esc(u.months)}</div></td><td class="r" data-label="CS world rank"><div class="rank">#${u.cs}</div><div class="line2">${esc(u.rankScope||"Canada #"+u.countryRank)}</div></td><td class="r" data-label="Total tuition / fees (CAD)"><div class="money">${cad(u.tuition)}</div><div class="line2">${txt(u.tuitionType)}</div></td><td data-label="Your fit"><span class="fit ${u.fit.toLowerCase()}">${esc(u.fit)}</span></td><td><button type="button" class="rowbtn" data-id="${u.id}" aria-label="View details: ${esc(u.name)}">View details</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No universities match these filters. Try broadening your search.</td></tr>';
+ $("rows").innerHTML=filtered.map(u=>`<tr data-id="${u.id}"><td><div class="school">${esc(u.name)}</div><div class="program">${txt(u.program)}</div><div class="line2">${esc(u.city)}, ${esc(u.province)}. ${txt(u.duration)}</div></td><td class="fit-cell" data-label="Your fit"><span class="fit ${u.fit.toLowerCase()}">${esc(u.fit)}</span></td><td data-label="Deadline"><div class="date">${date(u.deadline)}</div><div class="line2">${txt(u.deadlineType)}</div></td><td data-label="Co-op + industry"><div class="rank">#${u.coopRank}<span class="rankspan">${u.score}/100</span></div><div class="bar ${u.workType==="none"?"none":""}"><i style="width:${u.score}%"></i></div><div class="line2">${esc(u.work)}, ${esc(u.months)}</div></td><td data-label="CS world rank"><div class="rank">#${u.cs}</div><div class="line2">${esc(u.rankScope||"Canada #"+u.countryRank)}</div></td><td data-label="Total tuition / fees (CAD)"><div class="money">${cad(u.tuition)}</div><div class="line2">${txt(u.tuitionType)}</div></td><td><button type="button" class="rowbtn" data-id="${u.id}" aria-label="View details: ${esc(u.name)}">View details</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No universities match these filters. Try broadening your search.</td></tr>';
  const shown=new Set(filtered.map(u=>u.id));
  document.querySelectorAll("#plot li").forEach(li=>li.classList.toggle("off",!shown.has(li.dataset.uni)));
 }
@@ -359,7 +349,7 @@ function drawCalendar(){
  const items=[...universities].sort((a,b)=>a.deadline.localeCompare(b.deadline)||a.name.localeCompare(b.name)).map(u=>({u,x:x(u.deadline),level:1}));
  for(let i=items.length-1;i>=0;i--)for(let j=i+1;j<items.length;j++)if(items[j].x<items[i].x+width)items[i].level=Math.max(items[i].level,items[j].level+1);
  $("plot").style.setProperty("--levels",Math.max(...items.map(i=>i.level)));
- $("plot").innerHTML=items.map(({u,x,level})=>`<li data-uni="${u.id}" style="--x:${x}%;--level:${level}"><button type="button" data-id="${u.id}"><span class="who">${esc(u.short)}</span><span class="when">${date(u.deadline).replace(/, \d+$/,"")}</span></button></li>`).join("");
+ $("plot").innerHTML=items.map(({u,x,level})=>`<li class="${u.fit.toLowerCase()}" data-uni="${u.id}" style="--x:${x}%;--level:${level}"><button type="button" data-id="${u.id}"><span class="who">${esc(u.short)}</span><span class="when">${date(u.deadline).replace(/, \d+$/,"")}</span></button></li>`).join("");
  $("months").innerHTML=["January","February","March","April","May","June"].map((m,i)=>`<span style="--x:${x(`2027-0${i+1}-01`)}%">${m}</span>`).join("");
 }
 function setSort(k){if(sortKey===k)ascending=!ascending;else{sortKey=k;ascending=true}render()}
